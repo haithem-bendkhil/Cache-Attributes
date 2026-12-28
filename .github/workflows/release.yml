@@ -1,6 +1,7 @@
 name: Release
 
-# Publishes to nuget.org when a version tag such as v0.1.0 or v1.0.0-beta.1 is pushed.
+# Publishes to nuget.org and creates a GitHub Release when a version tag such as v0.1.0
+# or v1.0.0-beta.1 is pushed.
 on:
   push:
     tags: ['v*']
@@ -12,7 +13,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write # create the GitHub Release
       id-token: write # OIDC token for nuget.org trusted publishing
     steps:
       - uses: actions/checkout@v7
@@ -46,3 +47,13 @@ jobs:
           --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
           --source https://api.nuget.org/v3/index.json
           --skip-duplicate
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" artifacts/*.nupkg
+          --title "$GITHUB_REF_NAME"
+          --generate-notes
+          --verify-tag
+          $([[ "$VERSION" == *-* ]] && echo --prerelease)

@@ -149,3 +149,7 @@ Requires the .NET 10 SDK. The Redis tests start a Redis container and need Docke
 dotnet build
 dotnet test
 ```
+
+## License
+
+[MIT](LICENSE)

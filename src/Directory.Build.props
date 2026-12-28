@@ -3,6 +3,7 @@
 
   <PropertyGroup>
     <Authors>Haithem Ben Dkhil</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>cache;caching;attributes;aop;distributed-cache;redis</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

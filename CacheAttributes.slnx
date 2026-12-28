@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CacheAttributes.Redis/CacheAttributes.Redis.csproj" />
+    <Project Path="src/CacheAttributes/CacheAttributes.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CacheAttributes.Redis.Tests/CacheAttributes.Redis.Tests.csproj" />
+    <Project Path="tests/CacheAttributes.Tests/CacheAttributes.Tests.csproj" />
+  </Folder>
+</Solution>

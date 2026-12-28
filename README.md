@@ -1,5 +1,9 @@
 # CacheAttributes
 
+[![CI](https://github.com/haithem-bendkhil/Cache-Attributes/actions/workflows/ci.yml/badge.svg)](https://github.com/haithem-bendkhil/Cache-Attributes/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/CacheAttributes.svg)](https://www.nuget.org/packages/CacheAttributes)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Declarative method caching for .NET. Add `[WriteToCache]` or `[ClearFromCache]` to a service method and caching happens transparently; the method body and its callers stay unaware of the cache.
 
 ```csharp
@@ -25,6 +29,11 @@ public class ProductService(AppDbContext db) : IProductService
 
 ## Getting started
 
+```bash
+dotnet add package CacheAttributes
+dotnet add package CacheAttributes.Redis   # optional, for Redis
+```
+
 Register the caching infrastructure and each cached service by interface:
 
 ```csharp
@@ -32,7 +41,7 @@ builder.Services.AddCacheAttributes();                                   // in-m
 builder.Services.AddCachedService<IProductService, ProductService>();    // Scoped by default
 ```
 
-For Redis, reference `CacheAttributes.Redis` and use:
+For Redis, use:
 
 ```csharp
 builder.Services.AddCacheAttributesRedis(redis => redis.Configuration = "localhost:6379");
@@ -148,6 +157,15 @@ Requires the .NET 10 SDK. The Redis tests start a Redis container and need Docke
 ```bash
 dotnet build
 dotnet test
+```
+
+## Releasing
+
+Pushing a version tag publishes both packages to nuget.org through the [release workflow](.github/workflows/release.yml), using nuget.org trusted publishing:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
 ## License
